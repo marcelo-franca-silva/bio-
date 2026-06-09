@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIO+</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de Cores e Estilo */
+        :root {
+            --bg-white: #ffffff;
+            --bg-body: #f4f9f4;
+            --light-green: #e8f5e9;
+            --main-green: #66bb6a;
+            --dark-green: #2e7d32;
+            --deep-emerald: #1b5e20;
+            --text-dark: #2c3e50;
+            --text-light: #546e7a;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 20px rgba(46, 125, 50, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.06);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Reset Geral */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html { 
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .logo { 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            color: var(--deep-emerald); 
+            letter-spacing: -1.5px; 
+            text-decoration: none;
+        }
+        .logo span { 
+            color: var(--main-green); 
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-nav {
+            padding: 0.7rem 1.6rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            border: 2px solid var(--dark-green);
+            color: var(--dark-green);
+        }
+        .btn-login:hover {
+            background-color: var(--light-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-signup {
+            background-color: var(--dark-green);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-signup:hover {
+            background-color: var(--deep-emerald);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 5% 6rem;
+            background: linear-gradient(180deg, #eaf6ec 0%, var(--bg-body) 100%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            color: var(--deep-emerald);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 750px;
+            margin: 0 auto 2.5rem auto;
+            font-weight: 400;
+        }
+
+        /* Container Principal */
+        main { 
+            padding: 2rem 5% 5rem; 
+        }
+
+        /* Títulos de Seção */
+        .section-title {
+            text-align: center;
+            color: var(--deep-emerald);
+            margin-bottom: 4rem;
+            font-size: 2.6rem;
+            font-weight: 800;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 5px;
+            background-color: var(--main-green);
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 10px;
+        }
+
+        /* Grid de Cursos */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-bottom: 6rem;
+        }
+
+        .course-card {
+            background-color: var(--bg-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(46, 125, 50, 0.05);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-img-wrapper {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .course-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-img {
+            transform: scale(1.06);
+        }
+
+        .course-content {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .course-inst {
+            font-size: 0.8rem;
+            color: var(--dark-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+            background-color: var(--light-green);
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+
+        .course-content h3 {
+            font-size: 1.35rem;
+            color: var(--deep-emerald);
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .course-content p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1.8rem;
+            flex-grow: 1;
+        }
+
+        .btn-course {
+            display: block;
+            text-align: center;
+            background-color: var(--dark-green);
+            color: white;
+            text-decoration: none;
+            padding: 0.9rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-course:hover {
+            background-color: var(--deep-emerald);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Seção do Especialista / Base Científica */
+        .doctor-section { 
+            margin-bottom: 6rem; 
+        }
+
+        .doctor-card {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            background: linear-gradient(135deg, var(--bg-white) 0%, #f1fbf2 100%);
+            padding: 3.5rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 4rem;
+            border: 1px solid rgba(46, 125, 50, 0.05);
+        }
+
+        .doctor-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: var(--shadow-lg);
+            flex-shrink: 0;
+        }
+
+        .doctor-info h3 {
+            font-size: 2.2rem;
+            color: var(--deep-emerald);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .research-title {
+            color: var(--main-green);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .doctor-text {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Grid de Cientistas */
+        .scientists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .scientist-card {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 20px;
+            border-top: 5px solid var(--main-green);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .scientist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .scientist-card h4 {
+            color: var(--deep-emerald);
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+        }
+        
+        .scientist-card span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--dark-green);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .scientist-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Seção da Equipe */
+        .team-section { 
+            margin-bottom: 6rem; 
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .team-member {
+            background-color: var(--bg-white);
+            padding: 2.5rem 1.5rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(46, 125, 50, 0.03);
+        }
+
+        .team-member:hover { 
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 5px solid var(--light-green);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .team-member:hover .team-photo {
+            border-color: var(--main-green);
+            transform: scale(1.05);
+        }
+
+        .team-member h4 { 
+            color: var(--deep-emerald); 
+            font-size: 1.3rem; 
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        .team-member p { 
+            color: var(--text-light); 
+            font-size: 0.85rem; 
+            font-weight: 500; 
+        }
+
+        /* Gráfico */
+        .chart-section { 
+            margin-bottom: 6rem; 
+        }
+        .chart-container {
+            width: 100%; 
+            max-width: 950px; 
+            margin: 0 auto;
+            background-color: var(--bg-white); 
+            padding: 3rem;
+            border-radius: 24px; 
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(46, 125, 50, 0.05);
+        }
+
+        .chart-note {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        /* Footer */
+        .footer { 
+            background-color: var(--deep-emerald); 
+            color: white; 
+            padding: 4rem 5% 2rem; 
+        }
+        .footer-content { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            padding-bottom: 2.5rem; 
+            margin-bottom: 2rem; 
+        }
+        .footer-logo { 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            letter-spacing: -1px;
+        }
+        .footer-logo span { 
+            color: var(--main-green); 
+        }
+        .footer-links a { 
+            color: #e8f5e9; 
+            text-decoration: none; 
+            margin-left: 25px; 
+            transition: var(--transition); 
+            font-weight: 500;
+        }
+        .footer-links a:hover { 
+            color: var(--main-green); 
+        }
+        .footer-bottom { 
+            text-align: center; 
+            font-size: 0.9rem; 
+            color: #a5d6a7; 
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .doctor-card { gap: 2rem; padding: 2.5rem; }
+        }
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem 5%; }
+            .hero h1 { font-size: 2.8rem; }
+            .doctor-card { flex-direction: column; text-align: center; }
+            .doctor-img { width: 220px; height: 220px; }
+            .chart-container { padding: 1.5rem; }
+        }
+        @media (max-width: 480px) {
+            .team-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .nav-buttons { display: none; } /* Oculta botões na nav em telas muito pequenas para não quebrar */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" data-aos="fade-down" data-aos-duration="1000">
+        <a href="#" class="logo">BIO<span>+</span></a>
+        <div class="nav-buttons">
+            <a class="btn-nav btn-login" href="#especialistas">Bases Científicas</a>
+            <a class="btn-nav btn-signup" href="#aprender">Acessar Cursos</a>
+        </div>
+    </nav>
+
+    <header class="hero" data-aos="fade-up" data-aos-duration="1000">
+        <h1>Domine a Biologia de verdade e transforme a sua carreira acadêmica e profissional!</h1>
+        <p>Transforme sua curiosidade em descoberta. Conecte-se aos melhores cursos de Biologia, Saúde e Ciência das maiores instituições do Brasil e do mundo, 100% gratuitos.</p>
+        <a class="btn-nav btn-signup" style="padding: 1.2rem 2.5rem; font-size: 1.1rem; border-radius: 14px;" href="#aprender">Comece a Aprender Agora</a>
+    </header>
+
+    <main>
+        <section class="courses-section" id="aprender">
+            <h2 class="section-title" data-aos="fade-up">Cursos de Referência</h2>
+            <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <section class="chart-section">
+            <h2 class="section-title" data-aos="fade-up">Plataformas Mais Acessadas</h2>
+            <div class="chart-container" data-aos="fade-up" data-aos-delay="100">
+                <canvas id="coursesChart"></canvas>
+                <p class="chart-note">Este gráfico é atualizado em tempo real com base nos seus cliques nos cursos acima!</p>
+            </div>
+        </section>
+
+        <section class="doctor-section" id="especialistas">
+            <h2 class="section-title" data-aos="fade-up">Bases Científicas e Especialistas Reais</h2>
+            
+            <div class="doctor-card" data-aos="fade-up" data-aos-duration="1000">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pesquisa Científica" class="doctor-img">
+                <div class="doctor-info">
+                    <h3>Instituições de Excelência</h3>
+                    <h4 class="research-title">Da Bancada do Laboratório para a sua Tela</h4>
+                    <p class="doctor-text">
+                        A plataforma BIO+ atua como uma ponte para o conhecimento de ponta. Os materiais aqui curados são desenvolvidos por profissionais renomados de instituições globais. As ementas refletem as descobertas que moldaram a biologia moderna e as políticas de saúde pública que salvam vidas todos os dias.
+                    </p>
+                </div>
+            </div>
+
+            <div class="scientists-grid">
+                <div class="scientist-card" data-aos="fade-up" data-aos-delay="0">
+                    <h4>Johanna Döbereiner</h4>
+                    <span>Pesquisadora - Embrapa</span>
+                    <p>Uma das maiores cientistas do Brasil, suas descobertas sobre a fixação biológica de nitrogênio revolucionaram a agricultura mundial (base dos cursos de Agroecologia).</p>
+                </div>
+                <div class="scientist-card" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Jennifer Doudna</h4>
+                    <span>Nobel de Química - UC Berkeley</span>
+                    <p>Cocriadora da tecnologia CRISPR-Cas9 para edição de genes. Seu trabalho fundamenta grande parte do currículo moderno de Biologia Molecular e Genética ensinado em HarvardX.</p>
+                </div>
+                <div class="scientist-card" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Oswaldo Cruz e Carlos Chagas</h4>
+                    <span>Fundadores - Fiocruz</span>
+                    <p>Pioneiros na pesquisa de doenças tropicais. O legado deles formou a base estrutural do Sistema Único de Saúde (SUS) e da epidemiologia ensinada nas plataformas brasileiras.</p>
+                </div>
+                <div class="scientist-card" data-aos="fade-up" data-aos-delay="300">
+                    <h4>Natalia Pasternak</h4>
+                    <span>Microbiologista - USP / Columbia</span>
+                    <p>Especialista em genética molecular e forte voz na divulgação científica no Brasil. Representa a importância do pensamento crítico e científico ensinado nas e-Aulas da USP.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section" id="equipe">
+            <h2 class="section-title" data-aos="fade-up">Idealizadores do Projeto</h2>
+            <div class="team-grid">
+                <div class="team-member" data-aos="fade-up" data-aos-delay="0">
+                    <img src="http://metapercent.hubsapiens.com.br/img/victor.png" alt="Foto Vitor" class="team-photo">
+                    <h4>Vitor</h4>
+                    <p>Aluno 3C Desenvolvimento de Sistemas</p>
+                </div>
+                <div class="team-member" data-aos="fade-up" data-aos-delay="100">
+                    <img src="http://powerrents.hubsapiens.com.br/img/yan.jpeg" alt="Foto Yan" class="team-photo">
+                    <h4>Yan Aota</h4>
+                    <p>Aluno 3C Desenvolvimento de Sistemas</p>
+                </div>
+                <div class="team-member" data-aos="fade-up" data-aos-delay="200">
+                    <img src="http://powerrents.hubsapiens.com.br/img/marcelo.jpeg" alt="Foto Marcelo" class="team-photo">
+                    <h4>Marcelo de França</h4>
+                    <p>Aluno 3C Desenvolvimento de Sistemas</p>
+                </div>
+                <div class="team-member" data-aos="fade-up" data-aos-delay="300">
+                    <img src="http://metapercent.hubsapiens.com.br/img/nicolas.png" alt="Foto Nicolas" class="team-photo">
+                    <h4>Nicolas Marcondes</h4>
+                    <p>Aluno 3C Desenvolvimento de Sistemas</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">BIO<span>+</span></div>
+            <div class="footer-links">
+                <a href="#aprender">Cursos</a>
+                <a href="#especialistas">Cientistas</a>
+                <a href="#equipe">Equipe</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 BIO+ | 3C Desenvolvimento de Sistemas.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            AOS.init({ once: true, offset: 120 });
+
+            const courseGrid = document.getElementById("courseGrid");
+            
+            const cursosData = [
+                {
+                    inst: "USP e-Aulas",
+                    title: "Biologia Celular e Molecular",
+                    desc: "Videoaulas gratuitas da Universidade de São Paulo abordando a estrutura e os processos celulares.",
+                    img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://eaulas.usp.br/portal/home"
+                },
+                {
+                    inst: "Fiocruz",
+                    title: "Introdução à Saúde Pública",
+                    desc: "Cursos abertos voltados para vigilância sanitária, epidemiologia e as doenças infecciosas.",
+                    img: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://mooc.campusvirtual.fiocruz.br/"
+                },
+                {
+                    inst: "HarvardX",
+                    title: "Princípios de Bioquímica",
+                    desc: "Explore as macromoléculas da vida e a química das células com professores de Harvard.",
+                    img: "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://www.edx.org/school/harvardx"
+                },
+                {
+                    inst: "Embrapa",
+                    title: "Agroecologia e Solos",
+                    desc: "Aprenda sobre sustentabilidade e a biologia do solo para a produção agrícola consciente.",
+                    img: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://e-campo.sede.embrapa.br/"
+                },
+                {
+                    inst: "Coursera",
+                    title: "Genética e Evolução",
+                    desc: "Entenda as leis da hereditariedade e a seleção natural das espécies.",
+                    img: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://www.coursera.org/"
+                },
+                {
+                    inst: "Escola Virtual Gov",
+                    title: "Vigilância em Saúde",
+                    desc: "Conceitos sobre epidemias, pandemias e as estratégias de controle do SUS.",
+                    img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://www.escolavirtual.gov.br/"
+                },
+                {
+                    inst: "OpenStax",
+                    title: "Biology 2e (Livro-Curso)",
+                    desc: "Acesso gratuito e expansivo a todos os conteúdos do ensino superior de biologia.",
+                    img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://openstax.org/"
+                },
+                {
+                    inst: "NCBI Books",
+                    title: "Biologia Molecular Médica",
+                    desc: "Maior base de dados e livros oficiais do Instituto Nacional de Saúde (NIH).",
+                    img: "https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://www.ncbi.nlm.nih.gov/books"
+                },
+                {
+                    inst: "UNA-SUS",
+                    title: "Atenção Básica em Saúde",
+                    desc: "Cursos da Universidade Aberta do SUS com foco prático no atendimento e na gestão da saúde pública brasileira.",
+                    img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://www.unasus.gov.br/"
+                },
+                {
+                    inst: "MIT OCW",
+                    title: "Fundamentos de Biologia",
+                    desc: "Materiais diretos das salas de aula do MIT sobre genética, biologia celular e bioquímica.",
+                    img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://ocw.mit.edu/search/?d=Biology"
+                },
+                {
+                    inst: "Khan Academy",
+                    title: "Biologia Ensino Médio",
+                    desc: "Microaulas incríveis sobre o corpo humano, ecologia e evolução, ideais para revisões e reforço.",
+                    img: "https://images.pexels.com/photos/7723400/pexels-photo-7723400.jpeg",
+                    link: "https://pt.khanacademy.org/science/biology"
+                },
+                {
+                    inst: "Lúmina UFRGS",
+                    title: "Ciências da Natureza",
+                    desc: "Plataforma gratuita da Federal do Rio Grande do Sul focada em ciências biológicas e educação ambiental.",
+                    img: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                    link: "https://lumina.ufrgs.br/"
+                }
+            ];
+
+            let storedClicks = JSON.parse(localStorage.getItem('cursoClicksBIO'));
+            if (!storedClicks) {
+                storedClicks = {};
+                cursosData.forEach((curso) => {
+                    storedClicks[curso.inst] = Math.floor(Math.random() * 20) + 5; 
+                });
+                localStorage.setItem('cursoClicksBIO', JSON.stringify(storedClicks));
+            }
+
+            cursosData.forEach((curso, index) => {
+                const card = document.createElement("div");
+                card.classList.add("course-card");
+                card.setAttribute("data-aos", "fade-up");
+                card.setAttribute("data-aos-delay", (index % 3) * 100); 
+
+                card.innerHTML = `
+                    <div class="course-img-wrapper">
+                        <img src="${curso.img}" alt="${curso.title}" class="course-img" loading="lazy">
+                    </div>
+                    <div class="course-content">
+                        <span class="course-inst">${curso.inst}</span>
+                        <h3>${curso.title}</h3>
+                        <p>${curso.desc}</p>
+                        <a href="${curso.link}" target="_blank" class="btn-course" data-inst="${curso.inst}">Acessar Plataforma</a>
+                    </div>
+                `;
+                courseGrid.appendChild(card);
+            });
+
+            const ctx = document.getElementById('coursesChart').getContext('2d');
+            let myChart;
+
+            function renderChart() {
+                const currentClicks = JSON.parse(localStorage.getItem('cursoClicksBIO'));
+                const sortable = Object.entries(currentClicks).sort(([,a], [,b]) => b - a).slice(0, 6);
+                
+                const labels = sortable.map(item => item[0]);
+                const dataPoints = sortable.map(item => item[1]);
+
+                let gradientMain = ctx.createLinearGradient(0, 0, 0, 400);
+                gradientMain.addColorStop(0, '#2e7d32');
+                gradientMain.addColorStop(1, '#66bb6a');
+
+                if (myChart) { myChart.destroy(); }
+
+                myChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Cliques por Plataforma',
+                            data: dataPoints,
+                            backgroundColor: gradientMain,
+                            borderRadius: 10,
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { font: { family: "'Poppins'" } } },
+                            x: { grid: { display: false }, ticks: { font: { family: "'Poppins'", weight: '600' } } }
+                        },
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+
+            renderChart();
+
+            document.querySelectorAll('.btn-course').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const instName = e.target.getAttribute('data-inst');
+                    let currentData = JSON.parse(localStorage.getItem('cursoClicksBIO'));
+                    
+                    if (currentData[instName] !== undefined) {
+                        currentData[instName] += 1;
+                        localStorage.setItem('cursoClicksBIO', JSON.stringify(currentData));
+                        renderChart();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
